@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lucy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #4b0f1c, #8b1e3f, #c2185b);
+    color:#ffe6eb;
+    overflow-x:hidden;
+}
+
+/* Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #4b0f1c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-size: 28px;
+    color: #ffccd5;
+    transition: opacity 1.5s ease;
+}
+
+/* Login */
+#login{
+    position:fixed;width:100%;height:100%;
+    background:#5c1426;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+
+#login h2{
+    font-size:32px;
+    margin-bottom:20px;
+    font-family:'Playfair Display', serif;
+}
+
+.hayate {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #ffccd5;
+    text-shadow: 0 0 8px rgba(255, 204, 213, 0.6);
+}
+
+input{
+    padding:12px;border-radius:10px;border:none;
+    font-size:20px;width:70%;
+}
+
+button{
+    padding:12px 25px;border:none;border-radius:20px;
+    background:#ff4d6d;color:white;margin-top:10px;font-size:20px;
+}
+
+/* Main */
+.container{display:none;}
+
+/* Header */
+.header{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px;
+}
+
+h1{
+    font-family:'Playfair Display', serif;
+    font-size:60px;
+}
+
+.cover-image{
+    width:260px;border-radius:20px;margin:20px 0;
+}
+
+#typeText{font-size:18px;margin:10px 0;}
+#counter{font-size:20px;font-weight:bold;}
+
+/* Video Section */
+.video-section{
+    padding:30px 20px;
+    text-align:center;
+    opacity:0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.7s cubic-bezier(0.25,1,0.5,1);
+    position:relative;
+}
+
+/* BLUR */
+.video-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    z-index:-1;
+}
+
+/* Video */
+.video-section video{
+    width:95%;
+    border-radius:20px;
+    transition: all 0.6s ease;
+}
+
+/* ZOOM + GLOW */
+.video-active video{
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(255, 77, 109, 0.35);
+}
+
+/* Text */
+.video-text{
+    margin-top:12px;
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* Show */
+.video-section.show{
+    opacity:1;
+    transform: translateY(0) scale(1);
+}
+
+.video-section.show .video-text{
+    opacity:1;
+    transform: translateY(0);
+}
+
+/* Message */
+.message{
+    padding:40px 20px;
+    text-align:center;
+    opacity:0;
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.5s ease;
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.2);
+    background: rgba(0,0,0,0.35);
+    border-radius:20px;
+}
+
+.message.show{
+    opacity:1;
+    transform: scale(1) translateY(0);
+}
+
+/* Animations */
+.hidden {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* Mobile */
+@media (max-width:768px){
+    .header h1{font-size:42px;}
+    .cover-image{width:200px;}
+    #typeText{font-size:16px;}
+    #counter{font-size:18px;}
+    .video-text{font-size:15px;}
+    .message{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>For My Favorite Person ❤️</h1>
+</div>
+
+<div id="login">
+<h2>Enter Passcode <span class="hayate">hayate 💗</span></h2>
+<input type="password" id="pass" placeholder="21/5">
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<div class="container" id="main">
+
+<div class="header hidden">
+<h1>Lucy ❤️</h1>
+<img src="z_cover.jpg" class="cover-image">
+<p id="typeText"></p>
+<div id="counter"></div>
+</div>
+
+<!-- فيديو 1 -->
+<div class="video-section">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="video1.mp4">
+</video>
+<p class="video-text">Every moment with you is my favorite ❤️</p>
+</div>
+
+<!-- فيديو 2 -->
+<div class="video-section">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="video2.mp4">
+</video>
+<p class="video-text">Forever grateful for you in my life 🌍❤️</p>
+</div>
+
+<!-- فيديو 3 -->
+<div class="video-section">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="video3.mp4">
+</video>
+<p class="video-text">With you, life feels magical ✨</p>
+</div>
+
+<!-- فيديو 4 -->
+<div class="video-section">
+<video autoplay muted playsinline preload="metadata">
+<source src="video4.mp4">
+</video>
+<p class="video-text">Your smile makes my day brighter 🌸</p>
+</div>
+
+<!-- الرسالة -->
+<div class="message hidden">
+Happiest of birthdays to my special little girl, my soulmate, and my whole world.<br>
+Thank you for being by my side in every moment I needed you,<br>
+for being my home, my real place where I can talk freely,<br>
+and for being my first supporter all the time.<br>
+I wish I could make you happy for your entire life.<br>
+W khaleeky aarfa eny aala tol f dahrek w maaky, w eny bgd aayzek yhabebe.<br>
+I wish you a year full of happiness.<br>
+w eeid meladek elgy hnaamelo w enty btaaty odam ay hd ya mozety 🌍❤️
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<script>
+
+/* Intro */
+setTimeout(()=>{
+document.getElementById("intro").style.opacity="0";
+setTimeout(()=>{document.getElementById("intro").style.display="none";},1500);
+},2000);
+
+/* Password */
+function checkPass(){
+if(document.getElementById("pass").value==="21/5"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="block";
+
+    window.scrollTo({ top: 0 });
+    document.getElementById("music").play().catch(()=>{});
+    typeEffect();
+
+}else{
+    alert("Wrong ❤️");
+}
+}
+
+/* Typing */
+let text="Every day with you is better ❤️";
+let i=0;
+function typeEffect(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeEffect,50);
+}}
+
+/* Counter */
+let startDate=new Date("2025-12-30");
+setInterval(()=>{
+let now=new Date();
+let diff=now-startDate;
+let days=Math.floor(diff/(1000*60*60*24))+1;
+document.getElementById("counter").innerHTML=days+" days together ❤️";
+},1000);
+
+/* Scroll + Video */
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+
+    entry.target.classList.add("show");
+
+    const video=entry.target.querySelector("video");
+    if(video){
+        video.play().catch(()=>{});
+        entry.target.classList.add("video-active");
+    }
+
+}else{
+    const video=entry.target.querySelector("video");
+    if(video){
+        video.pause();
+        entry.target.classList.remove("video-active");
+    }
+}
+});
+},{threshold:0.6});
+
+document.querySelectorAll('.video-section, .header, .message').forEach(el=>{
+observer.observe(el);
+});
+
+/* Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},400);
+
+/* النهاية */
+const lastVideo = document.querySelectorAll('.video-section video')[3];
+const message = document.querySelector('.message');
+const music = document.getElementById("music");
+
+lastVideo.onended = () => {
+    message.scrollIntoView({behavior:"smooth"});
+    setTimeout(()=>{
+        message.classList.add("show");
+
+        let v = music.volume;
+        music.volume = 0.7;
+        setTimeout(()=>{music.volume = v;},3000);
+
+    },800);
+};
+</script>
+
+</body>
+</html>
